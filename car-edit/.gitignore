@@ -1,0 +1,10 @@
+# personal media stays local (this repo is public)
+input/
+out/
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.jpg
+*.jpeg
+*.png

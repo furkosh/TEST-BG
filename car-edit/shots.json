@@ -1,0 +1,31 @@
+{
+  "_doc": "Camera moves per photo. a -> b = [center_x, center_y, crop_height], all as fractions of the photo's width/height. crop_height > 1 shows the whole photo on a blurred background (fit). tag: fit | wide | close | detail",
+  "p1_front.jpg": [
+    {"name": "front_fit",   "tag": "fit",    "a": [0.545, 0.50, 2.25], "b": [0.545, 0.50, 2.00]},
+    {"name": "front_wide",  "tag": "wide",   "a": [0.425, 0.50, 1.00], "b": [0.650, 0.50, 1.00]},
+    {"name": "ford_logo",   "tag": "close",  "a": [0.505, 0.723, 0.40], "b": [0.505, 0.667, 0.77]},
+    {"name": "headlight_l", "tag": "detail", "a": [0.235, 0.627, 0.37], "b": [0.260, 0.620, 0.47]},
+    {"name": "headlight_r", "tag": "detail", "a": [0.830, 0.640, 0.37], "b": [0.805, 0.633, 0.47]},
+    {"name": "windshield",  "tag": "close",  "a": [0.475, 0.313, 0.57], "b": [0.625, 0.313, 0.57]}
+  ],
+  "p2_side.jpg": [
+    {"name": "side_fit",    "tag": "fit",    "a": [0.50, 0.50, 2.25], "b": [0.50, 0.50, 2.00]},
+    {"name": "side_pan",    "tag": "wide",   "a": [0.215, 0.50, 1.00], "b": [0.785, 0.50, 1.00]},
+    {"name": "windows",     "tag": "close",  "a": [0.520, 0.400, 0.62], "b": [0.780, 0.400, 0.62]},
+    {"name": "cab",         "tag": "close",  "a": [0.125, 0.427, 0.50], "b": [0.165, 0.427, 0.41]}
+  ],
+  "p3_rear.jpg": [
+    {"name": "rear_fit",    "tag": "fit",    "a": [0.50, 0.50, 2.25], "b": [0.50, 0.50, 2.00]},
+    {"name": "rear_wide",   "tag": "wide",   "a": [0.28, 0.50, 1.00], "b": [0.45, 0.50, 1.00]},
+    {"name": "dur_light",   "tag": "detail", "a": [0.25, 0.263, 0.32], "b": [0.25, 0.263, 0.43]},
+    {"name": "okul_pan",    "tag": "close",  "a": [0.21, 0.427, 0.57], "b": [0.56, 0.427, 0.57]},
+    {"name": "transit",     "tag": "detail", "a": [0.27, 0.680, 0.28], "b": [0.30, 0.687, 0.36]}
+  ],
+  "p4_windshield.jpg": [
+    {"name": "wind_wide",   "tag": "wide",   "a": [0.40, 0.50, 1.00], "b": [0.55, 0.50, 1.00]},
+    {"name": "interior",    "tag": "close",  "a": [0.475, 0.427, 0.60], "b": [0.625, 0.427, 0.60]},
+    {"name": "seats",       "tag": "detail", "a": [0.65, 0.427, 0.37], "b": [0.65, 0.430, 0.47]},
+    {"name": "hood_logo",   "tag": "detail", "a": [0.57, 0.777, 0.32], "b": [0.57, 0.777, 0.41]},
+    {"name": "blue_vent",   "tag": "detail", "a": [0.32, 0.767, 0.33], "b": [0.36, 0.767, 0.40]}
+  ]
+}
