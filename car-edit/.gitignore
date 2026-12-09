@@ -8,3 +8,4 @@ out/
 *.jpg
 *.jpeg
 *.png
+__pycache__/
