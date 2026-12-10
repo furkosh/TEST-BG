@@ -137,6 +137,17 @@ def analyze(path):
     for t, sc, after, before in sorted(cand, key=lambda c: -c[1]):
         if sc > 0.22 and after > 0.5 and all(abs(t - d[0]) > 8 for d in drops):
             drops.append((float(t), float(sc)))
+    # bass entries: the 808 comes in fully while the rest stays similar
+    bass_1s = level(pow_b, 1.0)
+    bcand = []
+    for t in beats:
+        if 2 < t < dur - 3:
+            a = bass_1s[(times >= t) & (times < t + 2)].mean()
+            z = bass_1s[(times >= t - 2) & (times < t)].mean()
+            bcand.append((t, a - z, a))
+    for t, jump, after in sorted(bcand, key=lambda c: -c[1]):
+        if jump > 0.3 and after > 0.75 and all(abs(t - d[0]) > 4 for d in drops):
+            drops.append((float(t), float(jump) * 0.6))
     for t, sc, after, before in sorted(cand, key=lambda c: c[1]):
         if (sc < -0.25 and after < 0.45 and all(abs(t - d[0]) > 8 for d in breaks)
                 and all(abs(t - d[0]) > 3 for d in drops)):
@@ -198,8 +209,12 @@ def analyze(path):
         m = (times >= a) & (times < b)
         e = float(combo[m].mean()) if m.any() else 0.0
         is_drop = any(abs(a - d) < 0.05 for d, _ in drops)
-        style = "hype" if (e > 0.6 or is_drop) else ("calm" if e < 0.33 else "mid")
-        sections.append(dict(start=a, end=b, energy=round(e, 3), style=style, drop=is_drop))
+        sections.append(dict(start=a, end=b, energy=round(e, 3), drop=is_drop))
+    emax = max(s["energy"] for s in sections)
+    for s in sections:
+        e = s["energy"]
+        # calm is relative to the loudest part of the song
+        s["style"] = "hype" if (e > 0.6 or s["drop"]) else ("calm" if (e < 0.33 or e < 0.6 * emax) else "mid")
     # build-ups: the last bars of the section right before each drop
     # (at most 16 beats, and never the whole section)
     for d, _ in drops:
@@ -445,7 +460,7 @@ class Plan:
             else:
                 target = round(p * 2) / 2 + 0.5
             tn = self.beat_time(target)
-            hb = [h for h in hard if t + 0.05 < h < tn - 0.05]
+            hb = [h for h in hard if t + 0.05 < h < tn + 0.12]   # also snaps a cut onto a drop just after it
             if hb:
                 tn = hb[0]
             if tn >= self.t1 - 0.4 * self.period:
